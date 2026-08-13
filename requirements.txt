@@ -1,6 +1,9 @@
 asttokens==3.0.2
 astunparse==1.6.3
 dill==0.4.1
+download==0.3.5
+kagglehub==1.0.2
+matplotlib==3.10.9
 mindspore==2.10.0
 numpy>=1.20.0,<2.0.0
 packaging==26.3
@@ -10,6 +13,8 @@ protobuf==7.35.1
 psutil==7.2.2
 safetensors==0.8.0
 scipy==1.15.3
+scikit-learn==1.7.2
+seaborn==0.13.2
 setuptools==82.0.0
 six==1.17.0
 wheel==0.47.0

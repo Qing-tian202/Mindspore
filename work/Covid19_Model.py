@@ -1,4 +1,4 @@
-from network import LeNet
+from network import LeNet,resnet18,resnet34,resnet50,ResNetCovid19
 from tools import DATA_DIR,BASE_DIR
 from pre_process import create_dataset
 from training import train_covid,evaluate_covid
@@ -11,22 +11,27 @@ import seaborn as sns
 from sklearn.metrics import confusion_matrix
 import numpy as np
 
-class Covid19_LeNet:
-    def __init__(self,num_classes=3, input_channel=3, learning_rate=0.001):
+class Covid19_Model:
+    def __init__(self,model_type = 'LeNet',num_classes=3, input_channel=3, learning_rate=0.001):
         """
         初始化模型
 
         Args:
-            num_classes: 分类数量 (Covid, Normal, Viral Pneumonia)
-            input_channel: 输入图像的通道数 (RGB=3)
+            num_classes: 分类数量
+            input_channel: 输入图像的通道数
             learning_rate: 学习率
+            model_type: 模型类型 ('LeNet', 'resnet18', 'resnet34', 'resnet50', 'ResNetCovid19')
+            data_path: 数据集路径
         """
+        self.num_classes = num_classes
+        self.input_channel = input_channel
+        self.model_type = model_type
 
         # 数据路径
         self.data_path =  f"{DATA_DIR}/covid19-image-dataset/Covid19-dataset"
 
         # 创建模型
-        self.model = LeNet(num_classes=num_classes, input_channel=input_channel)
+        self.model = self.setup_model()
 
         # 损失函数
         self.loss_fn = nn.CrossEntropyLoss()
@@ -40,6 +45,20 @@ class Covid19_LeNet:
     def setup_data(self):
         # 创建数据集
         self.train_dataset, self.test_dataset = create_dataset(self.data_path, batch_size=32)
+
+    def setup_model(self):
+        if self.model_type == 'LeNet':
+            return LeNet(num_classes=self.num_classes, input_channel=self.input_channel)
+        elif self.model_type == 'resnet18':
+            return resnet18(self.num_classes, self.input_channel)
+        elif self.model_type == 'resnet34':
+            return resnet34(self.num_classes, self.input_channel)
+        elif self.model_type == 'resnet50':
+            return resnet50(self.num_classes, self.input_channel)
+        elif self.model_type == 'ResNetCovid19':
+            return ResNetCovid19(self.num_classes, self.input_channel)
+        else:
+            raise ValueError(f"不支持的模型类型: {self.model_type}")
 
 
     def train_model(self):
@@ -89,13 +108,13 @@ class Covid19_LeNet:
         return class_names[pred], confidence[pred]
 
     def save_model(self):
-        mindspore.save_checkpoint(self.model, f"{BASE_DIR}/model_prama/covid19_best_model.ckpt")
+        mindspore.save_checkpoint(self.model, f"{BASE_DIR}/model_prama/covid19_{self.model_type}_best_model.ckpt")
 
     def load_model(self):
         # Instantiate a random initialized model
-        self.model = LeNet(num_classes=3)
+        self.model = self.setup_model()
         # Load checkpoint and load parameter to model
-        param_dict = mindspore.load_checkpoint(f"{BASE_DIR}/model_prama/covid19_best_model.ckpt")
+        param_dict = mindspore.load_checkpoint(f"{BASE_DIR}/model_prama/covid19_{self.model_type}_best_model.ckpt")
         param_not_load, _ = mindspore.load_param_into_net(self.model, param_dict)
         print(f"未加载参数列表：{param_not_load}")
 

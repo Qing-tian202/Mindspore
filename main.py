@@ -1,4 +1,4 @@
-from work import Work,Covid19_LeNet
+from work import Work,Covid19_Model
 from common import download_data,download_data_kaggle
 from tools import DATA_DIR
 
@@ -21,7 +21,7 @@ def COVID19(path):
     # 下载数据集
     # download_data_kaggle()
 
-    covid19 = Covid19_LeNet()
+    covid19 = Covid19_Model('ResNetCovid19')
 
     # 训练模型获取模型参数
     covid19.train_model()
