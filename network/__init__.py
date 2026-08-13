@@ -1,3 +1,4 @@
-from .CNN import Network
+from .MLP import Network
+from .LeNet import LeNet
 
-__all__ = ['Network']
+__all__ = ['Network','LeNet']

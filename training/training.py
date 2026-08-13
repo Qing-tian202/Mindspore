@@ -15,7 +15,7 @@ def train_step(data, label, model, loss_fn, optimizer):
     optimizer(grads)
     return loss
 
-def train(model, dataset,loss_fn,optimizer):
+def train_minist(model, dataset,loss_fn,optimizer):
     size = dataset.get_dataset_size()
     model.set_train()
     for batch, (data, label) in enumerate(dataset.create_tuple_iterator()):

@@ -4,7 +4,7 @@ from mindspore.dataset import MnistDataset
 from tools import DATA_DIR,BASE_DIR
 from pre_process import datapipe
 from network import Network
-from training import train,test
+from training import train_minist,test
 
 class Work:
     def __init__(self):
@@ -29,7 +29,7 @@ class Work:
 
         for t in range(epochs):
             print(f"Epoch {t + 1}\n-------------------------------")
-            train(self.model, self.train_dataset, self.loss_fn, self.optimizer)
+            train_minist(self.model, self.train_dataset, self.loss_fn, self.optimizer)
             test(self.model, self.test_dataset, self.loss_fn)
         print(" Training Done!")
 
